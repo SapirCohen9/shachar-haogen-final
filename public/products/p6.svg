@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="650" viewBox="0 0 900 650" direction="rtl">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eff6ff"/><stop offset="1" stop-color="#ffffff"/></linearGradient><filter id="s"><feDropShadow dx="0" dy="18" stdDeviation="22" flood-opacity=".22"/></filter></defs>
+<rect width="900" height="650" fill="url(#g)"/><circle cx="150" cy="90" r="130" fill="#fff" opacity=".45"/><circle cx="790" cy="560" r="160" fill="#0b3b75" opacity=".08"/><g filter="url(#s)"><ellipse cx="450" cy="470" rx="190" ry="35" fill="#000" opacity=".12"/><rect x="270" y="225" width="350" height="90" rx="45" fill="#2563eb"/><rect x="590" y="260" width="45" height="130" rx="18" fill="#334155"/><rect x="530" y="375" width="170" height="42" rx="21" fill="#0f172a" transform="rotate(28 530 375)"/><rect x="660" y="430" width="55" height="160" rx="25" fill="#f97316" transform="rotate(28 660 430)"/></g>
+<text x="450" y="555" text-anchor="middle" font-family="Arial, sans-serif" font-size="44" font-weight="800" fill="#07356b">רולר מקצועי</text>
+<text x="450" y="598" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" font-weight="600" fill="#475569">רולר לצביעה</text>
+</svg>

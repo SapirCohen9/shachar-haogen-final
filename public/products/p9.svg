@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="650" viewBox="0 0 900 650" direction="rtl">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0f9ff"/><stop offset="1" stop-color="#ffffff"/></linearGradient><filter id="s"><feDropShadow dx="0" dy="18" stdDeviation="22" flood-opacity=".22"/></filter></defs>
+<rect width="900" height="650" fill="url(#g)"/><circle cx="150" cy="90" r="130" fill="#fff" opacity=".45"/><circle cx="790" cy="560" r="160" fill="#0b3b75" opacity=".08"/><g filter="url(#s)"><ellipse cx="450" cy="470" rx="170" ry="35" fill="#000" opacity=".14"/><rect x="300" y="205" width="300" height="260" rx="34" fill="#0ea5e9"/><ellipse cx="450" cy="205" rx="150" ry="38" fill="#dbeafe" stroke="#0ea5e9" stroke-width="10"/><rect x="340" y="275" width="220" height="110" rx="22" fill="#fff" opacity=".92"/><path d="M360 210 C370 125 530 125 540 210" fill="none" stroke="#334155" stroke-width="18" stroke-linecap="round"/></g>
+<text x="450" y="555" text-anchor="middle" font-family="Arial, sans-serif" font-size="44" font-weight="800" fill="#07356b">פריימר מקשר</text>
+<text x="450" y="598" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" font-weight="600" fill="#475569">פחית פריימר</text>
+</svg>

@@ -1,0 +1,21 @@
+'use client';
+import Header from '@/components/Header';
+import WhatsApp from '@/components/WhatsApp';
+import AIChat from '@/components/AIChat';
+import { useEffect, useState } from 'react';
+import { CartItem } from '@/types';
+import { getCart, saveCart } from '@/lib/storage';
+import Link from 'next/link';
+import ProductImage from '@/components/ProductImage';
+
+export default function Cart(){
+  const [cart,setCart]=useState<CartItem[]>([]);
+  useEffect(()=>setCart(getCart()),[]);
+  function save(c:CartItem[]){setCart(c);saveCart(c)}
+  const itemsCount=cart.reduce((s,i)=>s+i.qty,0);
+  const total=cart.reduce((s,i)=>s+i.price*i.qty,0);
+  return <><Header/><main className="max-w-7xl mx-auto p-4 py-10"><div className="mb-8 grid lg:grid-cols-[1fr_auto] gap-5 items-end"><div><span className="badge">🛒 סל קניות</span><h1 className="text-4xl md:text-5xl font-black text-brand mt-3">העגלה שלך מוכנה להזמנה</h1><p className="text-slate-600 mt-2 text-lg">חוויה מסודרת וברורה: בדיקת מוצרים, כמות, סיכום ומעבר לתשלום PayPal.</p></div><div className="card p-4 flex gap-5 text-center"><div><b className="text-3xl text-brand">{itemsCount}</b><p className="text-xs text-slate-500">פריטים</p></div><div><b className="text-3xl text-brand">{total}₪</b><p className="text-xs text-slate-500">סה״כ</p></div></div></div><div className="grid lg:grid-cols-3 gap-6">
+    <section className="lg:col-span-2 card p-5 md:p-7 overflow-hidden"><div className="flex items-center justify-between mb-5"><h2 className="text-2xl font-black text-brand">פרטי הסל</h2>{cart.length>0&&<button className="text-red-600 font-bold" onClick={()=>save([])}>ריקון סל</button>}</div>{cart.length===0&&<div className="text-center py-16 premium-grid rounded-3xl"><div className="text-7xl mb-4">🛒</div><h2 className="text-2xl font-black text-brand">העגלה ריקה כרגע</h2><p className="text-slate-500 mt-2">בחרו מוצרים מהקטלוג והתחילו הזמנה.</p><Link href="/#catalog" className="btn mt-5">חזרה לקטלוג</Link></div>}{cart.map((i)=><div key={i.id} className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-blue-50 py-5"><div className="flex items-center gap-4"><ProductImage product={i} className="w-24 h-24 rounded-3xl shadow-inner shrink-0" /><div><p className="text-xs font-black text-orange-500">{i.category}</p><b className="text-xl md:text-2xl text-brand">{i.name}</b><p className="text-slate-500 mt-1">{i.description}</p><p className="font-black mt-2 text-lg">{i.price} ₪ ליחידה</p></div></div><div className="flex items-center gap-3 bg-slate-50 rounded-2xl p-2"><button className="btn-secondary w-11 h-11 p-0" onClick={()=>save(cart.map((x)=>x.id===i.id?{...x,qty:Math.max(1,x.qty-1)}:x))}>−</button><input aria-label="כמות" className="input w-20 text-center font-black" type="number" min={1} value={i.qty} onChange={(e)=>save(cart.map((x)=>x.id===i.id?{...x,qty:Math.max(1,+e.target.value||1)}:x))}/><button className="btn-secondary w-11 h-11 p-0" onClick={()=>save(cart.map((x)=>x.id===i.id?{...x,qty:x.qty+1}:x))}>+</button><button className="text-red-600 font-bold px-3" onClick={()=>save(cart.filter((x)=>x.id!==i.id))}>הסר</button></div></div>)}</section>
+    <aside className="card p-6 h-fit sticky top-28 bg-gradient-to-b from-white to-blue-50"><span className="badge">סיכום</span><h2 className="text-3xl font-black text-brand my-4">סיכום הזמנה</h2><div className="space-y-3 text-slate-600"><div className="flex justify-between"><span>מספר פריטים</span><b>{itemsCount}</b></div><div className="flex justify-between"><span>עלות מוצרים</span><b>{total} ₪</b></div><div className="flex justify-between"><span>משלוח</span><b>ייבחר בקופה</b></div><div className="flex justify-between"><span>תשלום</span><b>PayPal</b></div></div><div className="border-t my-5"></div><div className="flex justify-between text-2xl font-black"><span>סה״כ</span><span>{total} ₪</span></div>{cart.length>0&&<Link className="btn w-full mt-6 text-lg" href="/checkout">המשך להזמנה ותשלום</Link>}<Link className="btn-secondary w-full mt-3" href="/#catalog">המשך קנייה</Link><p className="text-xs text-slate-500 mt-4 leading-relaxed">המחירים בפרויקט מוצגים כ־0 ₪ לצורכי בדיקות והדגמה, אך זרימת ההזמנה מלאה מקצה לקצה.</p></aside>
+  </div></main><WhatsApp/><AIChat/></>;
+}

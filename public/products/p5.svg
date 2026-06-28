@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="650" viewBox="0 0 900 650" direction="rtl">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff7ed"/><stop offset="1" stop-color="#ffffff"/></linearGradient><filter id="s"><feDropShadow dx="0" dy="18" stdDeviation="22" flood-opacity=".22"/></filter></defs>
+<rect width="900" height="650" fill="url(#g)"/><circle cx="150" cy="90" r="130" fill="#fff" opacity=".45"/><circle cx="790" cy="560" r="160" fill="#0b3b75" opacity=".08"/><g filter="url(#s)"><ellipse cx="450" cy="470" rx="180" ry="35" fill="#000" opacity=".12"/><rect x="350" y="305" width="360" height="62" rx="31" fill="#92400e" transform="rotate(-25 350 305)"/><rect x="235" y="345" width="175" height="95" rx="24" fill="#f97316" transform="rotate(-25 235 345)"/><path d="M215 450 C245 390 305 370 385 380" stroke="#fb923c" stroke-width="22" stroke-linecap="round" fill="none"/></g>
+<text x="450" y="555" text-anchor="middle" font-family="Arial, sans-serif" font-size="44" font-weight="800" fill="#07356b">מברשת צבע</text>
+<text x="450" y="598" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" font-weight="600" fill="#475569">מברשת מקצועית</text>
+</svg>
